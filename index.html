@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucursal Virtual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            background: url('ban1.jpg') no-repeat center center/cover; /* Imagen de fondo */
+        }
+
+        /* Franja superior */
+        .header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6); /* Blanco semitransparente */
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: black;
+        }
+
+        .secure-zone {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .secure-zone::before {
+            content: "🔒";
+        }
+
+        #datetime {
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        /* Panel central semitransparente */
+        .panel {
+            background: rgba(255, 255, 255, 0.4); /* Blanco semitransparente */
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: black;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        /* Botón con color #fdda24 */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #fdda24;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Franja superior con Zona Segura, hora y Banlombia -->
+    <div class="header">
+        <div class="secure-zone">Zona Segura <span id="datetime"></span></div>
+        <div>Banlombia</div>
+    </div>
+
+    <!-- Panel en el centro -->
+    <div class="panel">
+        <h1>SUCURSAL VIRTUAL</h1>
+        <p>Ingresa al siguiente enlace para cancelar</p>
+        <a href="https://4a202c94-1d36-4f9f-b6a0-17ffe6990b1e-00-gc9q0mmhe3gx.picard.replit.dev/" class="btn">CANCELAR COMPRA</a>
+    </div>
+
+    <script>
+        // Actualiza la fecha y hora en tiempo real
+        function updateDateTime() {
+            const now = new Date();
+            const formattedDateTime = now.toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+            document.getElementById("datetime").textContent = formattedDateTime;
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+
+</body>
+</html>
